@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=<device-width>, initial-scale=1.0">
+    <title>Document</title>
+</head>
+    <style>
+        .body {
+            font-family : Arial, Helvetica, sans-serif;
+            background-color: azure;
+        }
+        .container{
+            display: flex;
+        }
+        .box{
+            display: inline-block;
+            box-shadow: 0 0 2px 2px rgba(218, 132, 200, 0.7);
+            border-radius: 15px;
+            margin-left: 47px;
+            margin-top: 20px;
+        }
+        .img {
+            width: 400px;
+            height: 300px;
+        }
+        .card-body {
+            padding: 15px;
+            text-align:center;
+        }
+        .beli{
+            background-color: blueviolet;
+            color:rgb(251, 244, 255);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .beli:hover {
+            background-color: rgb(189, 118, 255);
+        }
+        .box img {
+            border-radius: 15px;
+        }
+    </style>
+<body class="body">
+    <div class="saldo" id="saldo"></div>
+    <div id="card" class="container"></div>
+    </div>
+    <script>
+        let saldo = 50000;
+        const products = [
+            {
+                img: "cheesecake.jpg",
+                name: "cheesecake",
+                desc: "cheesecake coklat",
+                price: 25000,
+            },
+            {
+                img: "choco.jpg",
+                name: "choco lava",
+                desc: "chocolate lava",
+                price: 30000,
+            },
+            {
+                img: "pancake.jpg",
+                name: "pancake",
+                desc: "pancake buah",
+                price: 20000,
+            },
+            {
+                img: "cookies.jpg",
+                name: "cookies",
+                desc: "cookies",
+                price: 10000,
+            },
+        ]
+            let produk =products.map((item) => {
+                return `
+                <div class="box">
+                    <img src="${item.img}">
+                    <div class="card-body">
+                        ${item.img}
+                        <h3>${item.desc}</h3>
+                        <h2 style="color : pink;">${item.price}<h2>
+                            </div>
+                            </div>`
+            });
+            document.write(produk.join(""))
+        </script>
+        <script>
+            function formatRupiah(amount){
+                return new Intl.NumberFormat("id-ID", {
+                    style: "currency",
+                    currency: "IDR",
+                    minimumFractionDigits: 0,
+                    maximumFractionDigits: 0,
+                }).format(amount);
+            }
+
+            function renderProducts() {
+                const card = document.getElementById("card");
+                const saldoEl = document.getElementById ("saldo");
+                saldoEl.textContent= `saldo: ${formatRupiah(saldo)}`;
+
+                card.innerHTML= products.map((item,index) => {
+                    return`
+                    <div class="box">
+                        <img src ="${item.img}" alt="${item.name}">
+                        <div class="card-body">
+                            <h2>${item.name}</h2>
+                            <p>${item.desc}</p>
+                            <h3 style="color: pink;">${formatRupiah(item.price)}</h3>
+                            <button class="beli" data-index="${index}">beli</button>
+                            </div>
+                    </div>`;
+                })
+                .join("");
+
+            document.querySelectorAll(".beli").forEach((tombol) => {
+                    tombol.addEventListener("click", () => {
+                        const index = Number(tombol.getAttribute("data-index"));
+                        const product = products[index];
+                        if (saldo >= product.price) {
+                            saldo -= product.price;
+                            saldoEl.textContent = `saldo: ${formatRupiah(saldo)}`;
+                            alert(`berhasil membeli ${product.name} seharga ${formatRupiah(product.price)}`);
+                        } else {
+                            alert("saldo tidak cukup");
+                        }
+                    });
+                });
+            }
+            renderProducts();
+        </script>
+</body>
+</html>
